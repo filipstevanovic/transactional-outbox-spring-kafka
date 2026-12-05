@@ -1,0 +1,45 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:orders}
+    username: ${DB_USERNAME:orders}
+    password: ${DB_PASSWORD:orders}
+  jpa:
+    hibernate:
+      # Flyway owns the schema; Hibernate only checks that the entities match it.
+      ddl-auto: validate
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        # No duplicates from producer-side retries, and ordering is kept while retrying.
+        enable.idempotence: true
+        # Bounded waits: when the broker is down the relay must give up and try again later
+        # instead of blocking forever.
+        max.block.ms: ${KAFKA_MAX_BLOCK_MS:3000}
+        request.timeout.ms: ${KAFKA_REQUEST_TIMEOUT_MS:3000}
+        delivery.timeout.ms: ${KAFKA_DELIVERY_TIMEOUT_MS:6000}
+        linger.ms: 0
+
+app:
+  outbox:
+    topic: orders.events
+    batch-size: 100
+    poll-interval: 500ms
+    send-timeout: 15s
+    retention: 7d
+    relay-enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics

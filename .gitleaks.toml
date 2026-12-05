@@ -1,0 +1,7 @@
+# Test-only signing keys (clearly labelled) are not secrets.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test fixtures with throwaway JWT keys"
+paths = ['''src/test/''', '''target/''']

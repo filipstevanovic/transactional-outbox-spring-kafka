@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.1</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.fstevanovic</groupId>
+    <artifactId>transactional-outbox-spring-kafka</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>transactional-outbox-spring-kafka</name>
+    <description>The transactional outbox pattern with Spring Boot, PostgreSQL and Kafka: no lost events, no dual write.</description>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <modules>
+        <module>order-service</module>
+        <module>shipping-service</module>
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <!-- Minimum line coverage per module, enforced by `mvn verify`. -->
+        <coverage.minimum>0.80</coverage.minimum>
+        <jacoco.version>0.8.16</jacoco.version>
+        <!-- Overrides the version Spring Boot manages: needs to run on current JDKs. -->
+        <lombok.version>1.18.46</lombok.version>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
