@@ -159,3 +159,7 @@ each turn the matching tests red.
 - **Duplicates reach Kafka.** The guarantee is at-least-once; deduplication is the consumer's job.
 - **Outbox rows are not partitioned or archived**, only deleted after the retention period.
 - **No authentication** on either service, and a single broker with replication factor 1.
+
+---
+
+Built by [Filip Stevanović](https://fstevanovic.com).
